@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connect with friends and share your moments on our modern social media platform">
+    <title>SocialHub - Connect & Share</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="navbar-brand">SocialHub</a>
+            <div class="navbar-menu">
+                <a href="#" class="navbar-link active" data-page="feed">
+                    <i class="fas fa-home"></i> Feed
+                </a>
+                <a href="#" class="navbar-link" data-page="explore">
+                    <i class="fas fa-compass"></i> Explore
+                </a>
+                <div class="user-menu" id="userMenu">
+                    <img src="" alt="Profile" class="user-avatar" id="navAvatar">
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#" class="dropdown-item" data-page="profile">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="app"></div>
+
+    <!-- Templates -->
+
+    <!-- Login Template -->
+    <template id="loginTemplate">
+        <div class="auth-container">
+            <div class="auth-card fade-in">
+                <div class="auth-header">
+                    <h1 class="auth-title">Welcome Back</h1>
+                    <p class="auth-subtitle">Sign in to continue to SocialHub</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <div class="form-error hidden" id="loginError"></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" class="auth-link" id="showRegister">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Register Template -->
+    <template id="registerTemplate">
+        <div class="auth-container">
+            <div class="auth-card fade-in">
+                <div class="auth-header">
+                    <h1 class="auth-title">Join SocialHub</h1>
+                    <p class="auth-subtitle">Create your account to get started</p>
+                </div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="registerFullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="registerUsername" required placeholder="johndoe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="registerEmail" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="registerPassword" required placeholder="••••••••">
+                    </div>
+                    <div class="form-error hidden" id="registerError"></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Already have an account? <a href="#" class="auth-link" id="showLogin">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Feed Template -->
+    <template id="feedTemplate">
+        <div class="container">
+            <div class="main-layout">
+                <div class="sidebar">
+                    <!-- Left sidebar content can go here -->
+                </div>
+
+                <div class="main-content">
+                    <!-- Post Composer -->
+                    <div class="post-composer fade-in">
+                        <div class="composer-header">
+                            <img src="" alt="Your avatar" class="composer-avatar" id="composerAvatar">
+                            <div class="composer-input">
+                                <textarea class="form-textarea" id="postContent" placeholder="What's on your mind?"
+                                    rows="3"></textarea>
+                                <div class="image-preview hidden" id="imagePreview">
+                                    <img src="" alt="Preview" id="previewImage">
+                                    <button class="remove-image" id="removeImage">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="composer-actions">
+                            <div class="composer-tools">
+                                <input type="file" id="postImage" accept="image/*" style="display: none;">
+                                <button class="btn btn-secondary btn-icon" id="imageBtn" title="Add image">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary" id="postBtn">
+                                <i class="fas fa-paper-plane"></i> Post
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="postsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading posts...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-sidebar">
+                    <!-- Right sidebar content can go here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Profile Template -->
+    <template id="profileTemplate">
+        <div class="container">
+            <div class="profile-header fade-in">
+                <div class="profile-info">
+                    <img src="" alt="Profile" class="profile-avatar-large" id="profileAvatar">
+                    <h1 class="profile-name" id="profileName"></h1>
+                    <p class="profile-username" id="profileUsername"></p>
+                    <p id="profileBio" style="max-width: 600px; margin: 0 auto;"></p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="postsCount">0</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="followersCount">0</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="followingCount">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <button class="btn btn-primary" id="editProfileBtn" style="display: none;">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        <button class="btn btn-primary" id="followBtn" style="display: none;">
+                            <i class="fas fa-user-plus"></i> Follow
+                        </button>
+                        <button class="btn btn-secondary" id="unfollowBtn" style="display: none;">
+                            <i class="fas fa-user-minus"></i> Unfollow
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <div class="sidebar"></div>
+                <div class="main-content">
+                    <div id="profilePostsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading posts...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-sidebar"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="modal-close" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="editFullName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-textarea" id="editBio" rows="3" maxlength="500"
+                        placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Profile Picture</label>
+                    <input type="file" id="editProfilePicture" accept="image/*" style="display: none;">
+                    <button type="button" class="btn btn-secondary" id="selectProfilePicBtn">
+                        <i class="fas fa-image"></i> Choose Image
+                    </button>
+                    <div id="profilePicPreview" class="image-preview hidden" style="margin-top: 1rem;">
+                        <img src="" alt="Preview" id="profilePicPreviewImg"
+                            style="max-width: 200px; border-radius: 50%;">
+                    </div>
+                </div>
+                <div class="form-error hidden" id="editProfileError"></div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="flex: 1;">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
